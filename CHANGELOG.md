@@ -8,8 +8,9 @@ All notable changes to this project are documented here. The format follows
 ### Security
 
 - pyarrow moves from 18.1 to 26.0.1. Versions below 26.0.1 have a memory-safety hole in the Brotli decoder
-  (CVE-2026-111497, GHSA-9v8h-qqgm-4m35) that a crafted Parquet file can reach. The project reads only the files it
-  generates itself, and its results are the same as before. To update, run `pip install -r requirements.txt` again.
+  (CVE-2026-111497, GHSA-9v8h-qqgm-4m35) that a crafted Parquet file can reach. By default the project reads only the
+  files it generates itself; a foreign file could come in only through `main.py --data <folder>`. The results are the
+  same as before. To update, run `pip install -r requirements.txt` again.
 
 ## [1.1.5] - 2026-11-27
 

@@ -331,7 +331,7 @@ serwera, konta, klucza i płatnej usługi.
 | Narzędzie | Co robi w projekcie i dlaczego pasuje | Rozważona alternatywa |
 |---|---|---|
 | Data Generator | Generuje fikcyjny sklep i zna prawdziwą elastyczność każdej kategorii, więc szacunek jest z nią porównywany; od v1.5.0 generuje też ceny konkurencji. | Ceny konkurencji zrobione przez sam projekt utrzymałyby jego samodzielność, ale trafiły do Data Generatora, więc konkurenci pochodzą z tego samego generatora co sklep. |
-| pandas, numpy i pyarrow | Czytają z tabel Parquet tylko potrzebne kolumny i uruchamiają silnik oraz symulację; wersje zgadzają się z Data Generatorem, który działa w środowisku tego projektu. | – |
+| pandas, numpy i pyarrow | Czytają z tabel Parquet tylko potrzebne kolumny i uruchamiają silnik oraz symulację; pandas i numpy mają te same wersje co w Data Generatorze, który działa w środowisku tego projektu, a pyarrow jest w wersji 26.0.1 lub nowszej ze względu na poprawkę bezpieczeństwa. | – |
 | DuckDB | Wykonuje jedyne zapytanie SQL (`sql/price_periods.sql`), które zamienia pozycje zamówień i historię cen katalogowych na pozycje i ekspozycję (exposure), czyli ruch w kategorii zsumowany po dniach okresu, w każdym okresie cenowym, wprost na ramkach pandas i bez serwera. | – |
 | SciPy | Dopasowuje elastyczność metodą największej wiarygodności (maximum likelihood) zapisaną w projekcie: model Poissona w obrębie każdego produktu, więc popularność produktu się znosi, oraz regresja Poissona liczby sztuk względem rabatu. | – |
 | matplotlib | Rysuje wykresy README w kolorach i czcionce Inter aplikacji, na białym tle, więc wyglądają tak samo w jasnym i ciemnym motywie GitHuba, a dwa uruchomienia dają te same bajty. | – |

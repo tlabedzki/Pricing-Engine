@@ -328,7 +328,7 @@ rule changes. A fresh clone rebuilds everything with two commands, with no serve
 | Tool | What it does here and why it fits | Alternative considered |
 |---|---|---|
 | Data Generator | Generates the fictional shop and knows the true elasticity of every category, so the estimate is checked against it; since v1.5.0 it also generates the competitor prices. | Competitor prices made by this project alone would have kept it self-contained, but they went into Data Generator, so the competitors come from the same generator as the shop. |
-| pandas, numpy and pyarrow | Read only the needed columns of the Parquet tables and run the engine and the simulation; the versions match Data Generator, which runs in this project's environment. | – |
+| pandas, numpy and pyarrow | Read only the needed columns of the Parquet tables and run the engine and the simulation; pandas and numpy have the same versions as in Data Generator, which runs in this project's environment; pyarrow is 26.0.1 or newer for a security fix. | – |
 | DuckDB | Runs the one SQL query (`sql/price_periods.sql`) that turns order lines and list-price history into lines and exposure per price period, straight on the pandas frames and without a server. | – |
 | SciPy | Fits the elasticity by maximum likelihood written in the project: a Poisson model within each product, so product popularity cancels out, and a Poisson regression of quantity on the discount. | – |
 | matplotlib | Draws the README charts with the colours and the Inter font of the app on a white background, so they look the same in GitHub's light and dark themes and two runs give the same bytes. | – |
